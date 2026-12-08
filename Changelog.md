@@ -1,5 +1,11 @@
 # Changelog: openapi3-ts
 
+## Version 4.6.3
+
+2026.12.08
+
+- Update build dependencies.
+
 ## Version 4.6.2
 
 2026.10.15
