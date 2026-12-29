@@ -285,6 +285,7 @@ export interface SchemaObject extends ISpecificationExtension {
     properties?: { [propertyName: string]: SchemaObject | ReferenceObject };
     additionalProperties?: SchemaObject | ReferenceObject | boolean;
     propertyNames?: SchemaObject | ReferenceObject;
+    patternProperties?: { [propertyName: string]: SchemaObject | ReferenceObject };
     description?: string;
     default?: any;
 
