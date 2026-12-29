@@ -47,6 +47,22 @@ describe('addExtension()', () => {
     });
 });
 
+describe('SchemaObject', () => {
+    it('accepts inline schemas and references in patternProperties', () => {
+        const schema: SchemaObject = {
+            type: 'object',
+            propertyNames: { pattern: '^[a-z]+' },
+            patternProperties: {
+                '^id_': { type: 'integer' },
+                '^item_': { $ref: '#/components/schemas/Item' }
+            }
+        };
+
+        expect(schema.patternProperties?.['^id_']).toEqual({ type: 'integer' });
+        expect(isReferenceObject(schema.patternProperties?.['^item_'])).toBe(true);
+    });
+});
+
 class TestSchemaObject implements SchemaObject {
     [k: IExtensionName]: IExtensionType;
     // empty schema
