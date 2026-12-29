@@ -45,7 +45,7 @@
         "test:ci": "npm run test",
         "cover": "vitest --coverage",
         "cover:ci": "npm run cover",
-        "publish": "npm run build:all && npm publish ."
+        "release": "npm run build:all && npm publish ."
     },
     "keywords": [
         "openapi3",
